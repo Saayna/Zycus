@@ -1,0 +1,12 @@
+{
+  "name": "secondread",
+  "version": "1.0.0",
+  "description": "Contract redlining agent: two independent readers, deterministic judgment, human sign-off.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "review": "node scripts/review.js"
+  },
+  "engines": { "node": ">=20" }
+}
