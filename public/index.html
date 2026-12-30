@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SecondRead · contract redlining agent</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark">2</span><div><h1>SecondRead</h1><p>Two readers. One rulebook. You sign off.</p></div></div>
+  <div id="reader-status" class="chip">checking second reader…</div>
+</header>
+<main>
+  <section class="controls">
+    <div class="row">
+      <button id="btn-review" class="primary">Review contract</button>
+      <button id="btn-sample">Load sample</button>
+      <label class="button">Upload .docx / .txt<input id="file" type="file" accept=".docx,.txt" hidden></label>
+      <button id="btn-edit">Edit text</button>
+      <label class="toggle"><input type="checkbox" id="use-llm" checked> Use LLM second reader <small>(sends the text to a model via Vercel AI Gateway)</small></label>
+    </div>
+    <div class="row stress"><span>Try to fool it:</span>
+      <button data-stress="mismatch">Words ≠ digits</button>
+      <button data-stress="override">Hidden override</button>
+      <button data-stress="mutual">Fake “mutual”</button>
+      <button data-stress="inject">Prompt injection</button>
+      <button data-stress="fixed">Vendor accepts our redlines</button>
+    </div>
+    <textarea id="source" spellcheck="false" hidden></textarea>
+    <p id="notice" class="notice" hidden></p>
+  </section>
+  <section id="results" hidden>
+    <ol id="trace" class="trace"></ol>
+    <div id="tiles" class="tiles"></div>
+    <div class="columns">
+      <article class="paper">
+        <div class="paper-head"><h2>Contract with tracked changes</h2><div><button id="btn-log">Decision log</button> <button id="btn-docx" class="primary">Download Word redline</button></div></div>
+        <div id="doc"></div>
+      </article>
+      <div>
+        <div id="findings"></div>
+        <div id="observations" class="card"></div>
+      </div>
+    </div>
+  </section>
+  <footer>Decision support, not legal advice. Sample data from a take-home assignment; not a real contract.</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
